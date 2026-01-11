@@ -1,0 +1,85 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="calculator-container">
+      <h1>🧮 Calculator</h1>
+
+      <div class="input-group">
+        <input
+          type="number"
+          placeholder="Enter First Number"
+          id="First_Digit"
+        />
+        <input
+          type="number"
+          placeholder="Enter Second Number"
+          id="Second_Digit"
+        />
+      </div>
+
+      <div class="button-group">
+        <button class="btn-primary" onclick="CalculateSum()">➕ Add</button>
+        <button class="btn-success" onclick="CalculateSub()">
+          ➖ Subtract
+        </button>
+        <button class="btn-warning" onclick="CalculateMul()">
+          ✖️ Multiply
+        </button>
+        <button class="btn-info" onclick="CalculateDiv()">➗ Divide</button>
+      </div>
+
+      <div id="Output">Result: 0</div>
+    </div>
+
+    <script>
+      async function CalculateSum() {
+        let a = document.getElementById("First_Digit").value;
+        let b = document.getElementById("Second_Digit").value;
+
+        const response = await fetch(
+          "http://localhost:8001/sum?a=" + a + "&b=" + b
+        );
+        const ans = await response.text();
+        document.getElementById("Output").innerHTML = ans;
+      }
+
+      async function CalculateSub() {
+        let a = document.getElementById("First_Digit").value;
+        let b = document.getElementById("Second_Digit").value;
+
+        const response = await fetch(
+          "http://localhost:8001/sub?a=" + a + "&b=" + b
+        );
+        const ans = await response.text();
+        document.getElementById("Output").innerHTML = "Result: " + ans;
+      }
+
+      async function CalculateMul() {
+        let a = document.getElementById("First_Digit").value;
+        let b = document.getElementById("Second_Digit").value;
+
+        const response = await fetch(
+          "http://localhost:8001/multiply?a=" + a + "&b=" + b
+        );
+        const ans = await response.text();
+        document.getElementById("Output").innerHTML = "Result: " + ans;
+      }
+
+      async function CalculateDiv() {
+        let a = document.getElementById("First_Digit").value;
+        let b = document.getElementById("Second_Digit").value;
+
+        const response = await fetch(
+          "http://localhost:8001/divide?a=" + a + "&b=" + b
+        );
+        const ans = await response.text();
+        document.getElementById("Output").innerHTML = "Result: " + ans;
+      }
+    </script>
+  </body>
+</html>
